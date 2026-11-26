@@ -33,6 +33,21 @@ img { max-width: 100%; }
 .tab[aria-selected="true"] { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
 .tab .n { font-family: var(--display); font-size: 13px; }
 .stars { flex: none; font: 800 17px var(--cond); background: var(--card); border: 2px solid var(--gold); border-radius: 999px; padding: 4px 12px; color: var(--gold); }
+button.stars { display: inline-flex; align-items: center; gap: 6px; }
+button.stars .rs { font-size: 15px; opacity: .75; }
+button.stars:hover .rs, button.stars[aria-expanded="true"] .rs { opacity: 1; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* recomeçar estrelas */
+.rpanel { margin: 0 auto 10px; width: min(100% - 32px, 520px); background: var(--card); border: 3px solid var(--red); border-radius: 14px; padding: 14px 16px; display: grid; gap: 12px; box-shadow: 0 8px 0 rgba(0,0,0,.4); }
+.rpanel[hidden] { display: none; }
+.badges .rpanel { margin: 0; width: 100%; }
+.rpanel p { margin: 0; font-weight: 700; font-size: 18px; }
+.rpanel .rbtns { display: flex; flex-wrap: wrap; gap: 10px; }
+.rpanel .rbtns button { flex: 1 1 140px; border-radius: 10px; padding: 10px 14px; font: 800 18px var(--cond); text-transform: uppercase; }
+.rpanel .ryes { background: var(--red); color: #fff; border: 2px solid var(--red); }
+.rpanel .rno { background: transparent; color: var(--fg); border: 2px solid var(--line); }
+.resetbtn { justify-self: start; border: 2px dashed var(--line); background: transparent; color: var(--muted); border-radius: 999px; padding: 6px 14px; font: 800 16px var(--cond); text-transform: uppercase; }
+.resetbtn:hover { border-color: var(--red); color: var(--fg); }
 
 /* ---------- abertura ---------- */
 #home { position: relative; min-height: calc(100vh - 56px); overflow: hidden; display: grid; place-items: center; text-align: center; isolation: isolate; }
@@ -61,7 +76,6 @@ img { max-width: 100%; }
 .pick .num { font: 400 44px/1 var(--display); text-shadow: 0 3px 0 rgba(0,0,0,.35); }
 .pick b { font: 800 24px/1 var(--cond); text-transform: uppercase; }
 .pick small { font: 700 14px var(--cond); text-transform: uppercase; letter-spacing: .05em; opacity: .95; }
-.pick.mbappe { --a: #0b1e5b; --b: #e4472f; }
 .brave { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .brave span { background: var(--red); color: #fff; font: 800 15px var(--cond); text-transform: uppercase; padding: 5px 12px; border-radius: 999px; transform: rotate(-2deg); animation: wiggle 2.4s ease-in-out infinite; }
 .brave span:nth-child(2) { background: var(--gold); color: var(--gold-ink); animation-delay: .4s; }
@@ -123,6 +137,12 @@ img { max-width: 100%; }
 .v .meta small { color: #aaa; font-size: 13px; }
 .v .meta small a { color: #aaa; }
 .v ul { margin: 4px 0 0; padding-left: 18px; font-size: 15px; display: grid; gap: 2px; color: #ddd; }
+.v .moms { display: grid; gap: 6px; padding: 10px 12px 12px; background: #151515; border-top: 1px solid #2a2a2a; }
+.v .moms button { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; text-align: left; border: 1.5px solid #444; background: transparent; color: #ddd; border-radius: 8px; padding: 6px 10px; font-size: 15px; line-height: 1.35; }
+.v .moms button b { font: 800 15px var(--cond); color: #fff; white-space: nowrap; }
+.v .moms button:hover { border-color: #888; }
+.v .moms button.on { border-color: var(--gold); background: rgba(255,210,63,.12); color: #fff; }
+.v .moms button.on b { color: var(--gold); }
 .v.drill { border-color: var(--gold); }
 .v.drill .meta { background: #1d1a0b; }
 .v.drill .meta b::before { content: "🏋️ TREINO · "; color: var(--gold); }
@@ -179,7 +199,11 @@ footer a { color: var(--muted); }
 <div class="bar"><div class="wrap">
   <button class="logo" type="button" data-go="home">⚽ Craques</button>
   <nav class="tabs" id="tabs" aria-label="Craques"></nav>
-  <span class="stars" id="starTotal" title="Estrelas ganhas a treinar">⭐ 0</span>
+  <button class="stars" id="starBtn" type="button" title="Estrelas ganhas a treinar. Toca para recomeçar." aria-expanded="false" aria-controls="resetPanel"><span id="starTotal">⭐ 0</span><span class="rs" aria-hidden="true">↺</span><span class="sr">Recomeçar estrelas</span></button>
+</div>
+<div class="rpanel" id="resetPanel" role="group" aria-labelledby="resetQ" hidden>
+  <p id="resetQ">Apagar todas as estrelas e medalhas? Começas do zero.</p>
+  <div class="rbtns"><button class="ryes" type="button" id="resetYes">Sim, apagar</button><button class="rno" type="button" id="resetNo">Cancelar</button></div>
 </div></div>
 
 <section id="home">
@@ -418,6 +442,142 @@ const PLAYERS = [
         ] }
     }
   ]
+},
+{
+  id: "mbappe", nome: "Mbappé", num: 10, pc: "#0b1e5b", pais: "França · Real Madrid", poder: "Velocidade e desmarcação",
+  about: "O Mbappé é dos jogadores mais rápidos do mundo: chegou aos 38 km/h. Mas o segredo dele não é só correr. Olha antes de receber, engana o defesa com um passo curto, parte no segundo certo e remata rasteiro para o canto.",
+  thumbs: ["9zW_CKWb3oM", "yY6De1mypbM"],
+  coragem: "O Mbappé vai para cima do defesa sem medo. Às vezes perde a bola, e na jogada seguinte tenta outra vez. É assim que se fica rápido a decidir.",
+  missoes: [
+    { id: "olhar", emo: "👀", titulo: "Olhar antes de receber", segredo: "«Bola, ombro, bola.»",
+      porque: "O Mbappé roda a cabeça antes de a bola chegar. Assim, quando recebe, já sabe onde está o defesa e para onde vai. Quem olha antes ganha um segundo a todos.",
+      ver: [
+        { yt: "nRxofq0iBF4", s: 0, e: 17, t: "Olha, recebe e passa o defesa", f: "PSG x Urawa Reds · jogo de preparação, 2022", mom: [
+          [7, "O colega (nº 14) conduz. O Mbappé (nº 7) aproxima-se por trás, já a ver o espaço antes de a bola chegar."],
+          [9, "Recebe já virado para a frente e passa o defesa (nº 2) com o primeiro toque. Depois entra na área e marca."]
+        ] }
+      ],
+      treino: { passos: ["Enquanto a bola está longe, olha por cima do ombro.", "Pergunta a ti mesmo: onde está o defesa? Onde há espaço?", "Volta a olhar para a bola.", "Quando ela chega, faz logo o que já tinhas decidido."],
+        texto: "O pai passa a bola e, antes de cada passe, levanta 1, 2 ou 3 dedos atrás de ti. Olha, diz o número em voz alta e só depois recebe.", meta: "10 passes. Meta: acertar 8.",
+        videos: [
+          { yt: "MkPq9l86KZE", s: 30, e: 47, t: "Olhar por cima do ombro", f: "Cincinnati SC · treino Sub-10 a Sub-12", o: ["Miúdos da tua idade a fazer o exercício.", "Antes de a bola chegar, viram a cabeça para trás.", "Recebem e saem logo para o lado que viram livre.", "Faz igual: olha, recebe, sai."] }
+        ] }
+    },
+    { id: "curto-longo", emo: "🔄", titulo: "Vem curto, vai longo", segredo: "«Primeiro vens, depois vais.»",
+      porque: "O Mbappé finge que quer a bola no pé. O defesa vem atrás dele e deixa um buraco nas costas. Ele toca de primeira, roda e ataca esse buraco. O defesa fica parado.",
+      ver: [
+        { yt: "RyN2udshaok", s: 3, e: 47, t: "Toca de primeira e roda", f: "PSG · análise do Keep It On The Deck (legendas em inglês)", mom: [
+          [4, "Vem buscar a bola ao pé. O defesa sai da linha para o seguir."],
+          [12, "O defesa colou-se a ele. Toca de primeira para o colega e roda logo."],
+          [19, "O defesa tem de virar os pés. O Mbappé já vai lançado para o espaço."],
+          [26, "Vê outra vez: a rapidez com que ele roda enquanto passa a bola."]
+        ] }
+      ],
+      treino: { passos: ["Dá 2 ou 3 passos rápidos na direção da bola, como se a quisesses no pé.", "Quando o defesa se aproximar, toca de primeira para um colega.", "No mesmo instante, roda o corpo para a baliza.", "Sprinta para as costas do defesa e pede a bola outra vez."],
+        texto: "Com o pai a passar e um amigo (ou um cone) a fazer de defesa: vem curto, devolve de primeira ao pai, roda e sprinta. O pai passa-te para a frente.", meta: "6 vezes de cada lado.",
+        videos: [
+          { yt: "bjZkebrlB3A", s: 144, e: 167, t: "Puxa o defesa e ataca as costas", f: "Unisport, com o avançado Rasmus Højlund (fala em inglês)", o: ["Primeiro ele explica: fica atrás do defesa, onde ele não te vê.", "Depois puxa o defesa para um lado...", "...e quando o defesa vai atrás, ataca o espaço do outro lado e finaliza.", "Repara nos passos curtos antes da arrancada."] }
+        ] }
+    },
+    { id: "partir", emo: "🚀", titulo: "Partir no segundo certo", segredo: "«O colega baixa a cabeça: é agora!»",
+      porque: "O Mbappé não espera que o passe chegue para correr. Arranca no momento em que o colega vai bater na bola. Quando o defesa reage, ele já está à frente.",
+      ver: [
+        { yt: "9zW_CKWb3oM", s: 4, e: 23, t: "Corre antes do passe longo e faz o chapéu", f: "Real Madrid 3-1 Man. City · Liga dos Campeões, 2025", mom: [
+          [4, "O passe longo sai de trás. O Mbappé já arrancou quando o colega baixou a cabeça para chutar."],
+          [7, "A bola cai à frente dele e não do defesa. O guarda-redes saiu: chapéu."],
+          [16, "Repetição de perto: ganhou a frente ao defesa antes de a bola chegar."]
+        ] },
+        { yt: "yY6De1mypbM", s: 12, e: 56, t: "Golo aos 8 segundos", f: "Lille 1-7 PSG · Ligue 1, 2022", mom: [
+          [12, "Pontapé de saída. O Mbappé arranca logo para as costas da defesa."],
+          [19, "O passe por cima chega e ele remata sem deixar a bola cair."],
+          [47, "Repetição de perto: o remate de primeira, por cima do guarda-redes."]
+        ] }
+      ],
+      treino: { passos: ["Antes do passe, mexe-te mas fica atrás da linha dos defesas.", "Olha para o colega com a bola.", "Quando ele baixar a cabeça para chutar, arranca.", "Corre em curva, ao lado da linha, e vira para a baliza quando a bola sai."],
+        texto: "O pai segura a bola e finge várias vezes que vai passar. Só podes partir quando ele chuta mesmo. Se partires antes, é fora de jogo.", meta: "Joguem até 5 pontos.",
+        videos: [
+          { yt: "n82IBXn6NFM", s: 2, e: 25, t: "Corrida em curva para não ficar fora de jogo", f: "GEDFOOTBALL · esquema animado + exemplo do Haaland", o: ["Os pontos vermelhos são os defesas, os verdes a tua equipa.", "O avançado corre ao longo da linha dos defesas, em curva...", "...e só vira para a baliza quando o passe sai. Assim não fica fora de jogo.", "Depois vês o Haaland a fazer igual num jogo."] }
+        ] }
+    },
+    { id: "receber", emo: "🧭", titulo: "Receber virado para a baliza", segredo: "«Corpo de lado, nunca de costas.»",
+      porque: "O Mbappé gosta de receber na esquerda com o corpo aberto, de lado. Assim vê a bola e a baliza ao mesmo tempo e o primeiro toque já é para atacar.",
+      ver: [
+        { yt: "Pol8VaL43go", s: 64, e: 80, t: "Recebe na esquerda e ataca a área", f: "Paris 1-0 Real Madrid · Liga dos Campeões, 2022 (minuto 94)", mom: [
+          [64, "Recebe na esquerda já virado para a frente, não de costas."],
+          [73, "Repetição: o primeiro toque leva-o logo para dentro, entre os dois defesas."]
+        ] },
+        { yt: "9zW_CKWb3oM", s: 52, e: 68, t: "Recebe à entrada da área e remata", f: "Real Madrid 3-1 Man. City · Liga dos Campeões, 2025", mom: [
+          [61, "Recebe com o defesa em cima e protege a bola com o corpo."],
+          [65, "De perto: tira o defesa do caminho com o toque e remata."]
+        ] }
+      ],
+      treino: { passos: ["Sai de trás do defesa para o teu colega te ver.", "Põe o corpo de lado: um ombro para a bola, outro para a baliza.", "Aponta para onde queres a bola e pede: «Aqui!»", "Recebe com o pé mais longe do defesa e o primeiro toque vai para a frente."],
+        texto: "Põe um cone entre ti e o pai. Mexe-te até o veres bem, abre o corpo, pede e recebe com o pé de trás já a virar para um cone-baliza.", meta: "5 vezes pela esquerda, 5 pela direita.",
+        videos: [
+          { yt: "MkPq9l86KZE", s: 49, e: 65, t: "Receber meio virado", f: "Cincinnati SC · treino Sub-10 a Sub-12", o: ["O corpo está de lado antes de a bola chegar.", "Recebem com o pé de trás, o que deixa ver o campo.", "O primeiro toque já leva a bola para a frente.", "Faz pelos dois lados, como tu jogas."] }
+        ] }
+    },
+    { id: "um-contra-um", emo: "⚡", titulo: "1 contra 1: trava e explode", segredo: "«Rápido, devagar, RÁPIDO.»",
+      porque: "Os treinadores da FIFA estudaram o segredo do Mbappé: antes de passar o defesa, ele trava quase até parar. O defesa trava também. Então ele finta, baixa a anca e explode com a bola à frente. Em 10 metros ganha 2 a 3 metros ao defesa.",
+      ver: [
+        { yt: "9zW_CKWb3oM", s: 41, e: 52, t: "Deixa o Gvardiol no chão", f: "Real Madrid 3-1 Man. City · Liga dos Campeões, 2025", mom: [
+          [41, "Recebe do Rodrygo e vai direito ao defesa."],
+          [46, "Trava, finta com o corpo e o defesa vai ao chão."],
+          [49, "Com o defesa batido, remate rasteiro."]
+        ] },
+        { yt: "Pol8VaL43go", s: 64, e: 80, t: "Muda de velocidade entre dois defesas", f: "Paris 1-0 Real Madrid · Liga dos Campeões, 2022", mom: [
+          [73, "Conduz, trava um pouco e depois «liga o turbo» entre os dois defesas."],
+          [76, "Remate rasteiro antes que eles fechem."]
+        ] }
+      ],
+      treino: { passos: ["Conduz a bola com velocidade até ao defesa.", "Trava quase até parar, à frente dele.", "Finta com os ombros para um lado: o defesa segue o teu corpo.", "Baixa a anca, toca a bola para a frente pelo outro lado e explode."],
+        texto: "Conduz até um cone a 10 passos. Trava, finta com os ombros e sai a sprintar para o outro lado com a bola à frente. O pai cronometra os 5 metros depois da finta.", meta: "Treina saídas pela esquerda e pela direita.",
+        videos: [
+          { yt: "4AlV1wrYMwM", s: 0, e: 26, t: "Rápido, trava, explode", f: "Nick Moore · treino de 1 contra 1 para crianças", o: ["Um miúdo conduz rápido pelos cones amarelos.", "Trava à frente do cone que faz de defesa.", "Explode com velocidade pelos cones vermelhos, com a bola à frente.", "É o «rápido, devagar, RÁPIDO» do Mbappé."] }
+        ] }
+    },
+    { id: "velocidade", emo: "💨", titulo: "Velocidade", segredo: "«Devagar engana, rápido ganha.»",
+      porque: "O Mbappé é dos jogadores mais rápidos do mundo. Num jogo contra o Mónaco, em 2019, chegou aos 38 km/h, mais depressa do que um carro numa rua com limite de 30. No Euro 2024 foi o mais rápido do torneio (36,5 km/h). Mas o segredo não é só correr muito: é saber quando acelerar e levar a bola sem travar. Com a bola, em 10 metros ganha 2 a 3 metros ao defesa.",
+      ver: [
+        { yt: "yY6De1mypbM", s: 12, e: 24, t: "Do pontapé de saída à baliza em 8 segundos", f: "Lille 1-7 PSG · Ligue 1, 2022", mom: [
+          [12, "Repara nos primeiros passos: curtos, rápidos, corpo inclinado para a frente."],
+          [16, "Já lançado, os passos ficam longos. Os braços ajudam a correr."]
+        ] },
+        { yt: "9zW_CKWb3oM", s: 41, e: 52, t: "Bola à frente, sem travar", f: "Real Madrid 3-1 Man. City · Liga dos Campeões, 2025", mom: [
+          [41, "Conduz com toques longos quando há espaço à frente."],
+          [46, "Perto do defesa, toques curtos. Depois da finta, toque longo e corre atrás da bola."]
+        ] }
+      ],
+      treino: { passos: ["Nos primeiros 3 passos: corpo inclinado para a frente, passos curtos e rápidos.", "Braços a mexer depressa, do bolso ao queixo.", "Com espaço à frente, empurra a bola longe e corre atrás dela.", "Perto do defesa, abranda primeiro. A arrancada depois é que o deixa para trás."],
+        texto: "Partidas a cair: de pé, deixa o corpo cair para a frente e, quando sentires que vais cair, arranca a sprintar 10 metros. Depois faz o mesmo com bola: toque longo e corre atrás dela.", meta: "6 sprints de 10 metros. Descansa 1 minuto entre cada.",
+        videos: [
+          { yt: "Rd3Bl2yAydY", s: 12, e: 32, t: "Partida a cair", f: "Speed For Sport · treino de aceleração (adulto, fala em inglês)", o: ["Começa direito, de pé, sem dobrar a cintura.", "Deixa o corpo cair para a frente, como uma tábua.", "Só quando ia cair é que dá o primeiro passo, curto e rápido.", "É assim que se ganha o primeiro metro ao defesa."] }
+        ] }
+    },
+    { id: "finalizacao", emo: "🎯", titulo: "Finalização", segredo: "«Olha, escolhe o canto, bate rasteiro.»",
+      porque: "Perto da baliza, o Mbappé não remata ao calhas. Olha uma vez para a baliza, ajusta os passos e bate para o canto, muitas vezes rasteiro e de primeira. Se o guarda-redes sai da baliza, faz o chapéu. Força sim, mas sempre para o canto.",
+      ver: [
+        { yt: "9zW_CKWb3oM", s: 41, e: 52, t: "Rasteiro, junto ao poste", f: "Real Madrid 3-1 Man. City · Liga dos Campeões, 2025", mom: [
+          [49, "Defesa batido: remate rasteiro e colocado, longe do guarda-redes."]
+        ] },
+        { yt: "Pol8VaL43go", s: 64, e: 80, t: "Rasteiro antes que fechem", f: "Paris 1-0 Real Madrid · Liga dos Campeões, 2022", mom: [
+          [76, "Não espera pelo pé bom nem por mais espaço. Remate rasteiro, rápido."]
+        ] },
+        { yt: "yY6De1mypbM", s: 12, e: 56, t: "De primeira, sem deixar cair", f: "Lille 1-7 PSG · Ligue 1, 2022", mom: [
+          [19, "A bola vem pelo ar e ele remata logo, sem a deixar cair."],
+          [47, "De perto: um passo curto antes de bater, para o pé de apoio ficar certo."]
+        ] },
+        { yt: "9zW_CKWb3oM", s: 4, e: 23, t: "Guarda-redes saiu? Chapéu", f: "Real Madrid 3-1 Man. City · Liga dos Campeões, 2025", mom: [
+          [7, "O guarda-redes vem ao encontro dele. Em vez de rematar com força, levanta a bola por cima."]
+        ] }
+      ],
+      treino: { passos: ["Antes de rematar, olha uma vez para a baliza e para o guarda-redes.", "Ajusta os passos: o último é curto, para o pé de apoio ficar ao lado da bola.", "Corpo por cima da bola: assim ela sai rasteira e não vai para as nuvens.", "Escolhe o canto longe do guarda-redes. Se ele sair, chapéu ou contorna-o."],
+        texto: "Põe dois cones dentro da baliza, a um passo de cada poste. Só conta golo se a bola entrar rasteira entre o cone e o poste. Depois o pai passa e rematas de primeira, sem parar a bola.", meta: "10 remates, 5 com cada pé. Meta: 6 golos.",
+        videos: [
+          { yt: "aqqeTGEkK9Q", s: 155, e: 200, t: "Finalização com guarda-redes", f: "AD Football · treino Sub-10 a Sub-13", o: ["Miúdos da tua idade a rematar contra guarda-redes.", "Recebem, ajustam os passos e rematam sem demorar.", "Os melhores remates vão para os cantos, não para o meio.", "Conta quantos remates rasteiros vês."] }
+        ] }
+    }
+  ]
 }
 ];
 
@@ -449,23 +609,21 @@ PLAYERS.forEach(p => {
   const k = el("button", "pick"); k.type = "button"; k.dataset.go = p.id;
   k.style.setProperty("--a", p.pc); k.style.setProperty("--b", "color-mix(in srgb, " + p.pc + " 40%, #000)");
   if (p.id === "robinho") { k.style.color = "#111"; }
+  if (p.id === "mbappe") { k.style.setProperty("--a", "#1b3a9e"); k.style.setProperty("--b", "#0b1e5b"); k.style.borderBottom = "6px solid #e4472f"; }
   k.append(el("span", "num", p.num), el("b", null, p.nome), el("small", null, p.poder)); picks.appendChild(k);
 });
-if (location.protocol !== "https:") { /* Mbappé só na versão local (vídeos descarregados) */
-const mb = el("a", "tab"); mb.href = "../Mbappe-Movimentos/index.html"; mb.append(el("span", "n", "7"), document.createTextNode("Mbappé ↗")); tabs.appendChild(mb);
-const mk = el("a", "pick mbappe"); mk.href = "../Mbappe-Movimentos/index.html"; mk.style.textDecoration = "none";
-mk.append(el("span", "num", "7"), el("b", null, "Mbappé"), el("small", null, "Velocidade · abre a página dele")); picks.appendChild(mk);
-}
+/* cor de destaque legível em fundo escuro (o azul do Mbappé é muito escuro) */
+const accent = p => p.id === "mbappe" ? "#3d6bff" : p.pc;
 
 /* floating images on home */
 const fl = $("#floaters");
 const pool = [];
 PLAYERS.forEach(p => p.thumbs.concat(p.missoes.flatMap(m => m.ver.map(v => v.yt))).slice(0, 3).forEach(id => pool.push([id, p])));
-const spots = [[2,8],[72,6],[4,62],[76,58],[38,82],[60,30],[14,34],[84,32],[30,4],[50,64],[-2,86],[82,84],[20,90],[66,92],[44,16]];
+const spots = [[2,8],[72,6],[4,62],[76,58],[38,82],[60,30],[14,34],[84,32],[30,4],[50,64],[-2,86],[82,84],[20,90],[66,92],[44,16],[88,14],[-4,44],[56,4]];
 pool.slice(0, spots.length).forEach(([id, p], i) => {
   const d = el("div", "fl"); const [x, y] = spots[i];
   d.style.left = x + "%"; d.style.top = y + "%";
-  d.style.setProperty("--fc", p.pc); d.style.setProperty("--d", (11 + (i % 5) * 2.3) + "s");
+  d.style.setProperty("--fc", accent(p)); d.style.setProperty("--d", (11 + (i % 5) * 2.3) + "s");
   d.style.setProperty("--x", ((i % 2 ? -1 : 1) * (16 + i * 3)) + "px"); d.style.setProperty("--y", (-(14 + (i % 4) * 9)) + "px");
   d.style.setProperty("--r", ((i % 3) - 1) * 5 + "deg"); d.style.animationDelay = (-i * 1.7) + "s";
   const im = el("img"); im.src = thumb(id); im.alt = ""; im.loading = "lazy";
@@ -489,31 +647,63 @@ function videoCard(v, isDrill) {
   const btns = rates.map(([r, l]) => { const b = el("button", null, l); b.type = "button"; b.setAttribute("aria-pressed", r === 1); b.onclick = () => { if (yp && yp.setPlaybackRate) yp.setPlaybackRate(r); btns.forEach((x, i) => x.setAttribute("aria-pressed", rates[i][0] === r)); }; return b; });
   const back = el("button", null, "⟲ 5 s"); back.type = "button"; back.onclick = () => { if (yp && yp.getCurrentTime) yp.seekTo(Math.max(0, yp.getCurrentTime() - 5), true); };
   sp.append(...btns, back);
-  pb.onclick = () => {
+  /* momentos (opcional): botões "▶ m:ss" que saltam para esse segundo */
+  const momBtns = [];
+  let tick = null, pendingAt = null, started = false;
+  const markMom = () => {
+    if (!momBtns.length || !yp || !yp.getCurrentTime) return;
+    const now = yp.getCurrentTime(); let on = -1;
+    v.mom.forEach(([sec], i) => { if (now >= sec - 0.3) on = i; });
+    momBtns.forEach((b, i) => b.classList.toggle("on", i === on));
+  };
+  const start = at => {
+    started = true;
     const holder = el("div"); scr.replaceChildren(holder);
     const make = () => {
-      yp = new YT.Player(holder, { videoId: v.yt, host: "https://www.youtube-nocookie.com",
-        playerVars: { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1 },
-        events: { onReady: e => { players.forEach(o => { if (o !== yp && o.pauseVideo) try { o.pauseVideo(); } catch (x) {} }); e.target.playVideo(); } } });
+      const pv = { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1 };
+      if (at != null) pv.start = Math.floor(at); else if (v.s != null) pv.start = v.s;
+      if (v.e != null) pv.end = v.e;
+      const ev = { onReady: e => { players.forEach(o => { if (o !== yp && o.pauseVideo) try { o.pauseVideo(); } catch (x) {} }); if (pendingAt != null) { e.target.seekTo(pendingAt, true); pendingAt = null; } e.target.playVideo(); } };
+      if (momBtns.length) ev.onStateChange = e => { clearInterval(tick); tick = null; if (e.data === 1) { markMom(); tick = setInterval(markMom, 400); } };
+      yp = new YT.Player(holder, { videoId: v.yt, host: "https://www.youtube-nocookie.com", playerVars: pv, events: ev });
       players.push(yp);
     };
     ytReady ? make() : ytQueue.push(make);
   };
+  pb.onclick = () => start();
   const meta = el("div", "meta"); meta.appendChild(el("b", null, v.t));
   const src = el("small"); src.append(document.createTextNode(v.f + " · "));
   const a = el("a", null, "abrir no YouTube"); a.href = "https://www.youtube.com/watch?v=" + v.yt; a.target = "_blank"; a.rel = "noopener"; src.appendChild(a);
   meta.appendChild(src);
   if (v.o) { const ul = el("ul"); v.o.forEach(t => ul.appendChild(el("li", null, "👀 " + t))); meta.appendChild(ul); }
   box.append(scr, sp, meta);
+  if (v.mom && v.mom.length) {
+    const mw = el("div", "moms");
+    v.mom.forEach(([sec, txt]) => {
+      const b = el("button"); b.type = "button";
+      const clock = Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+      b.append(el("b", null, "▶ " + clock), el("span", null, txt));
+      b.setAttribute("aria-label", "Ver a partir de " + clock + ": " + txt);
+      b.onclick = () => {
+        momBtns.forEach(x => x.classList.toggle("on", x === b));
+        if (yp && yp.seekTo) { yp.seekTo(sec, true); if (yp.playVideo) yp.playVideo(); }
+        else if (started) pendingAt = sec;
+        else start(sec);
+      };
+      momBtns.push(b); mw.appendChild(b);
+    });
+    box.appendChild(mw);
+  }
   return box;
 }
 
 /* player pages */
 const main = $("#players");
 PLAYERS.forEach(p => {
-  const sec = el("section", "player"); sec.id = "p-" + p.id; sec.style.setProperty("--pc", p.pc);
+  const sec = el("section", "player"); sec.id = "p-" + p.id; sec.style.setProperty("--pc", accent(p));
   const head = el("div", "phead");
   if (p.id === "robinho") head.style.color = "#111";
+  if (p.id === "mbappe") head.style.background = "linear-gradient(135deg, #1b3a9e 0%, " + p.pc + " 60%, #050d2b 100%)";
   const hw = el("div", "wrap"); const left = el("div");
   left.append(el("span", "tag", p.pais), el("h2", null, p.nome), el("span", "power", "Superpoder: " + p.poder), el("p", "about", p.about));
   const th = el("div", "thumbs"); p.thumbs.forEach(id => { const i = el("img"); i.src = thumb(id); i.alt = ""; i.loading = "lazy"; th.appendChild(i); });
@@ -564,7 +754,10 @@ PLAYERS.forEach(p => {
   const bd = el("div", "badges"); bd.appendChild(el("h3", null, "As tuas medalhas"));
   const bl = el("div", "blist");
   BADGES.forEach(([n, ic, nm, ds]) => { const b = el("div", "badge"); b.dataset.need = n; b.append(el("div", "ic", ic), el("b", null, nm), el("small", null, ds)); bl.appendChild(b); });
-  bd.appendChild(bl); w.appendChild(bd);
+  bd.appendChild(bl);
+  const rb = el("button", "resetbtn", "↺ Recomeçar estrelas"); rb.type = "button"; rb.setAttribute("aria-expanded", "false"); rb.setAttribute("aria-controls", "resetPanel");
+  rb.onclick = () => openReset(rb); bd.appendChild(rb);
+  w.appendChild(bd);
 
   const ft = el("footer"); ft.textContent = "Os vídeos tocam diretamente do YouTube (não estão guardados neste computador). As estrelas ficam guardadas neste navegador.";
   w.appendChild(ft);
@@ -583,12 +776,40 @@ function refresh() {
   document.querySelectorAll(".badge").forEach(b => b.classList.toggle("got", t >= +b.dataset.need));
 }
 
+/* recomeçar estrelas: um só painel de confirmação, mostrado junto do botão que o abriu */
+const rPanel = $("#resetPanel"), rHome = rPanel.parentNode;
+let rOpener = null;
+function openReset(btn) {
+  if (rOpener === btn && !rPanel.hidden) { closeReset(); return; }
+  if (rOpener) rOpener.setAttribute("aria-expanded", "false");
+  rOpener = btn;
+  if (btn.id === "starBtn") rHome.appendChild(rPanel); else btn.after(rPanel);
+  rPanel.hidden = false; btn.setAttribute("aria-expanded", "true");
+  $("#resetNo").focus();
+}
+function closeReset() {
+  rPanel.hidden = true;
+  if (rOpener) { rOpener.setAttribute("aria-expanded", "false"); rOpener.focus(); }
+  rOpener = null;
+}
+$("#starBtn").onclick = () => openReset($("#starBtn"));
+$("#resetNo").onclick = closeReset;
+$("#resetYes").onclick = () => {
+  prog = {};
+  try { localStorage.removeItem("craques-v1"); } catch (e) {}
+  refresh();
+  closeReset();
+  toast("Estrelas a zero. Bora ganhar outra vez! ⭐");
+};
+rPanel.addEventListener("keydown", e => { if (e.key === "Escape") closeReset(); });
+
 function show(id) {
   const home = id === "home" || !PLAYERS.some(p => p.id === id);
   $("#home").classList.toggle("off", !home);
   document.querySelectorAll(".player").forEach(s => s.classList.toggle("on", s.id === "p-" + id));
   document.querySelectorAll(".tab[data-go]").forEach(t => t.setAttribute("aria-selected", t.dataset.go === id));
   players.forEach(o => { try { o.pauseVideo(); } catch (x) {} });
+  if (!rPanel.hidden) { rPanel.hidden = true; if (rOpener) rOpener.setAttribute("aria-expanded", "false"); rOpener = null; }
   if (location.hash.replace("#", "") !== id) history.replaceState(null, "", "#" + id);
   window.scrollTo({ top: 0 });
 }
