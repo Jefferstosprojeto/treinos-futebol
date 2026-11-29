@@ -161,6 +161,17 @@ button.stars:hover .rs, button.stars[aria-expanded="true"] .rs { opacity: 1; }
 .links a { color: var(--fg); background: var(--bg2); border: 2px solid var(--line); border-radius: 999px; padding: 4px 12px; font: 700 15px var(--body); text-decoration: none; }
 .links a::before { content: "📱 "; }
 
+.verse-head { width: 280px; background: rgba(255,255,255,.12); border: 3px solid #fff; border-radius: 14px; padding: 16px 18px; font-weight: 700; font-size: 18px; line-height: 1.35; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+.verse-head small { display: block; margin-top: 8px; font: 400 16px var(--display); color: var(--gold); }
+.verses { display: grid; gap: 10px; }
+.verse { background: #1d1638; border-left: 5px solid var(--gold); border-radius: 8px; padding: 12px 16px; font-weight: 600; font-size: 18px; }
+.verse b { display: block; color: var(--gold); font-family: var(--cond); letter-spacing: .05em; text-transform: uppercase; font-size: 18px; margin-bottom: 2px; }
+.pray { background: linear-gradient(135deg, #2b1f55, #1a1336); border: 2px solid #8b5cf6; border-radius: 12px; padding: 14px 18px; font-size: 18px; font-weight: 600; font-style: italic; line-height: 1.45; margin: 0; }
+.pray::before { content: "🙏 Oração"; display: block; font: normal 400 18px var(--display); color: var(--gold); margin-bottom: 6px; }
+.dadcard { margin-top: 24px; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+.dadcard h3 { margin: 0 0 8px; font: 400 22px var(--display); color: var(--gold); }
+.dadcard ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-weight: 600; }
+@media (max-width: 700px) { .verse-head { width: 100%; } }
 .challenge { margin-top: 34px; background: linear-gradient(135deg, #3ddc84, #0f8a4a); color: #04210f; border-radius: 18px; padding: 20px; display: grid; gap: 8px; }
 .challenge h3 { margin: 0; font: 400 26px var(--display); }
 .challenge ul { margin: 0; padding-left: 22px; font-weight: 700; display: grid; gap: 4px; }
@@ -627,6 +638,211 @@ const PLAYERS = [
         ] }
     }
   ]
+},{
+ "id": "mente",
+ "nome": "Mente de Craque",
+ "tab": "Mente",
+ "num": "🧠",
+ "pc": "#8b5cf6",
+ "pais": "Ciência + Fé",
+ "poder": "Coragem com fé",
+ "about": "Os craques não treinam só os pés: treinam a cabeça e o coração. Aqui aprendes o que os cientistas descobriram sobre o medo, os nervos e a timidez, e o que a Bíblia diz sobre isso. E aprendes a pedir a Deus força e coragem, em nome de Jesus.",
+ "thumbs": [],
+ "verso": {
+  "ref": "Josué 1:9",
+  "txt": "Esforça-te e tem bom ânimo; não temas, nem te espantes, porque o Senhor, teu Deus, é contigo, por onde quer que andares."
+ },
+ "coragem": "Coragem não é não ter medo. Coragem é sentir medo e ir na mesma, sabendo que Deus está contigo.",
+ "toasts": [
+  "Deus é contigo, craque!",
+  "Isso é que é coragem!",
+  "Cabeça forte, coração forte!",
+  "Mais uma! Estás a ficar imparável!"
+ ],
+ "missoes": [
+  {
+   "id": "erro",
+   "emo": "🔁",
+   "titulo": "Errar não faz mal",
+   "segredo": "Errou? Respira, bate palmas e diz: «Próxima!»",
+   "porque": "Os cientistas que estudam crianças no desporto descobriram que o medo de errar faz jogar pior: a criança fica presa e já não arrisca. Os craques erram muitas vezes, mas levantam-se logo. Quem tem uma «rotina do erro» esquece o erro em 3 segundos e volta a tentar.",
+   "biblia": [
+    {
+     "ref": "Provérbios 24:16",
+     "txt": "Porque sete vezes cairá o justo e se levantará."
+    },
+    {
+     "ref": "Isaías 41:10",
+     "txt": "Não temas, porque eu sou contigo; não te assombres, porque eu sou teu Deus; eu te esforço, e te ajudo, e te sustento."
+    }
+   ],
+   "oracao": "Senhor Jesus, às vezes tenho medo de errar e de os outros se rirem de mim. Ajuda-me a lembrar que Tu gostas de mim mesmo quando eu erro. Dá-me força para me levantar e tentar outra vez. Em nome de Jesus, ámen.",
+   "treino": {
+    "passos": [
+     "Escolhe a tua rotina do erro: respirar fundo + bater palmas + dizer «Próxima!».",
+     "Em casa, treina com o pai: cada vez que perderes a bola, faz a rotina.",
+     "No jogo, faz a rotina sempre que errares (ninguém precisa de ouvir).",
+     "Depois do jogo, conta ao pai quantas vezes usaste a rotina."
+    ],
+    "texto": "Usa a rotina do erro no próximo treino ou jogo.",
+    "meta": "Pelo menos 3 vezes",
+    "videos": []
+   },
+   "ver": []
+  },
+  {
+   "id": "nervos",
+   "emo": "🦋",
+   "titulo": "Borboletas na barriga",
+   "segredo": "Não digas «estou nervoso». Diz «estou entusiasmado!»",
+   "porque": "Antes de um jogo, o coração bate depressa e a barriga parece ter borboletas. Os cientistas explicam que isto é o corpo a preparar-se para correr e jogar bem. Quem diz «estou entusiasmado» em vez de «estou nervoso» joga melhor. Respirar devagar também acalma o corpo.",
+   "biblia": [
+    {
+     "ref": "Filipenses 4:6",
+     "txt": "Não estejais inquietos por coisa alguma; antes, as vossas petições sejam em tudo conhecidas diante de Deus, pela oração e súplica, com ação de graças."
+    },
+    {
+     "ref": "1 Pedro 5:7",
+     "txt": "Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós."
+    }
+   ],
+   "oracao": "Pai do céu, estou com a barriga cheia de borboletas. Entrego-Te os meus nervos. Dá-me calma, alegria e coragem para jogar. Obrigado porque estás comigo dentro do campo. Em nome de Jesus, ámen.",
+   "treino": {
+    "passos": [
+     "Respiração do craque: inspira pelo nariz contando 4, solta pela boca contando 6. Repete 5 vezes.",
+     "Fecha os olhos e imagina 3 jogadas boas tuas: uma finta, um passe, um golo.",
+     "Diz em voz alta: «Estou entusiasmado!»",
+     "Faz a oração antes de sair de casa ou no balneário."
+    ],
+    "texto": "Antes de cada jogo: respirar, imaginar, orar.",
+    "meta": "Em todos os jogos da semana",
+    "videos": []
+   },
+   "ver": []
+  },
+  {
+   "id": "equipa",
+   "emo": "🤝",
+   "titulo": "Fazer parte da equipa",
+   "segredo": "Diz o nome dos colegas. Quem chama pelo nome, faz amigos.",
+   "porque": "Numa equipa nova, é normal ficar calado no início. Os cientistas descobriram que ter amigos na equipa é uma das coisas que mais faz as crianças gostarem de jogar e ficarem mais corajosas em campo. As amizades começam com coisas pequenas: um «olá», um «boa!», pedir a bola.",
+   "biblia": [
+    {
+     "ref": "2 Timóteo 1:7",
+     "txt": "Porque Deus não nos deu o espírito de temor, mas de fortaleza, e de amor, e de moderação."
+    },
+    {
+     "ref": "Eclesiastes 4:9-10",
+     "txt": "Melhor é serem dois do que um. Porque, se um cair, o outro levanta o seu companheiro."
+    }
+   ],
+   "oracao": "Senhor Jesus, estou numa equipa nova e às vezes fico com vergonha. Tira a minha timidez e ajuda-me a fazer amigos. Que eu seja um bom colega, que ajuda e anima os outros. Em nome de Jesus, ámen.",
+   "treino": {
+    "passos": [
+     "Aprende o nome de 3 colegas novos.",
+     "No treino, cumprimenta 2 colegas pelo nome.",
+     "Pede a bola pelo menos 3 vezes: «Aqui!», «Passa!»",
+     "Diz «Boa!» a um colega que faça uma coisa bem.",
+     "Chega uns minutos mais cedo: é aí que se fazem amigos."
+    ],
+    "texto": "Missão amizade: nome, olá, pedir a bola e dar os parabéns.",
+    "meta": "Em cada treino",
+    "videos": []
+   },
+   "ver": []
+  },
+  {
+   "id": "coragem",
+   "emo": "🦁",
+   "titulo": "Coragem para ir para cima",
+   "segredo": "Escolhe a tua palavra de coragem e di-la baixinho antes do drible.",
+   "porque": "Os atletas que usam uma palavra-chave («Coragem!», «Vai!») antes de uma jogada difícil ficam mais confiantes. A palavra lembra a cabeça do que treinaste. E tu não vais sozinho: Deus está contigo por onde andares, também no campo.",
+   "biblia": [
+    {
+     "ref": "Josué 1:9",
+     "txt": "Não to mandei eu? Esforça-te e tem bom ânimo; não temas, nem te espantes, porque o Senhor, teu Deus, é contigo, por onde quer que andares."
+    },
+    {
+     "ref": "Salmo 56:3",
+     "txt": "Em qualquer tempo em que eu temer, confiarei em ti."
+    }
+   ],
+   "oracao": "Deus, Tu és mais forte do que qualquer defesa. Quando eu tiver medo, lembra-me que estás comigo. Dá-me coragem para tentar a finta, pedir a bola e rematar. Em nome de Jesus, ámen.",
+   "treino": {
+    "passos": [
+     "Escolhe a tua palavra de coragem (por exemplo: «Coragem!» ou «Vai!»).",
+     "Escreve-a na mão ou na caneleira.",
+     "No treino com o pai, diz a palavra antes de cada drible.",
+     "No jogo: palavra, respira e vai para cima!"
+    ],
+    "texto": "Tenta 5 dribles no jogo depois de dizer a tua palavra.",
+    "meta": "5 dribles com coragem",
+    "videos": []
+   },
+   "ver": []
+  },
+  {
+   "id": "gratidao",
+   "emo": "⭐",
+   "titulo": "As 3 coisas boas",
+   "segredo": "Depois do jogo, lembra-te de 3 coisas boas, ganhes ou percas.",
+   "porque": "Os cientistas mostram que as crianças que olham para o seu esforço e para o que melhoraram ficam mais confiantes do que as que só pensam em ganhar ou perder. Agradecer a Deus pelo que correu bem enche o coração de alegria para o próximo jogo.",
+   "biblia": [
+    {
+     "ref": "Filipenses 4:13",
+     "txt": "Posso todas as coisas naquele que me fortalece."
+    },
+    {
+     "ref": "Colossenses 3:23",
+     "txt": "E, tudo quanto fizerdes, fazei-o de todo o coração, como ao Senhor."
+    }
+   ],
+   "oracao": "Obrigado, Senhor, por poder jogar futebol, pelas minhas pernas, pela minha equipa e pela minha família. Obrigado pelas coisas boas de hoje. Ajuda-me a melhorar um bocadinho em cada treino. Em nome de Jesus, ámen.",
+   "treino": {
+    "passos": [
+     "Depois do jogo (quando quiseres falar), diz 3 coisas boas que fizeste.",
+     "Diz 1 coisa que queres melhorar no próximo treino.",
+     "Agradece a Deus numa oração curta.",
+     "Podes escrever num caderno: o teu Diário de Craque."
+    ],
+    "texto": "Diário de Craque: 3 coisas boas + 1 para melhorar + obrigado.",
+    "meta": "Depois de cada jogo",
+    "videos": []
+   },
+   "ver": []
+  }
+ ],
+ "desafio": [
+  "Antes do jogo: respiração do craque e oração.",
+  "Durante o jogo: palavra de coragem antes dos dribles e rotina do erro quando falhares.",
+  "Pede a bola e diz «Boa!» aos colegas.",
+  "Depois do jogo: as 3 coisas boas e um obrigado a Deus."
+ ],
+ "extra": [
+  {
+   "t": "👨‍👦 Cartão do pai",
+   "li": [
+    "Antes do jogo: incentivo curto («Diverte-te e tenta as fintas») e orar juntos no carro.",
+    "Durante o jogo: apoiar e aplaudir o esforço. Sem instruções técnicas da bancada.",
+    "Depois do jogo: esperar que ele puxe o assunto. Não analisar o jogo no carro.",
+    "A frase que as crianças mais gostam de ouvir: «Adoro ver-te jogar.»",
+    "Elogiar o esforço e a coragem («tentaste 6 dribles!»), não só os golos ou a vitória.",
+    "Equipa nova: chegar mais cedo, convidar um colega para brincar e falar com o treinador se ele estiver isolado."
+   ]
+  },
+  {
+   "t": "🔬 De onde vem a ciência",
+   "li": [
+    "Clima de mestria (elogiar esforço e melhoria): Smith, Smoll e Cumming, Universidade de Washington.",
+    "Medo de falhar nas crianças: Sagar e Lavallee, Reino Unido.",
+    "Mentalidade de crescimento: Carol Dweck, Universidade de Stanford.",
+    "Os 5 C's do futebol jovem: Chris Harwood, Universidade de Loughborough.",
+    "Amizades na equipa: Maureen Weiss e Alan Smith.",
+    "«Estou entusiasmado» em vez de «estou nervoso»: Alison Wood Brooks, Harvard.",
+    "O que as crianças querem dos pais no desporto: Camilla Knight e colegas."
+   ]
+  }
+ ]
 }
 ];
 
@@ -654,7 +870,7 @@ if (location.protocol === "file:") $("#filewarn").style.display = "block";
 const tabs = $("#tabs"), picks = $("#picks");
 PLAYERS.forEach(p => {
   const t = el("button", "tab"); t.type = "button"; t.dataset.go = p.id; t.setAttribute("role", "tab");
-  t.append(el("span", "n", p.num), document.createTextNode(p.nome)); tabs.appendChild(t);
+  t.append(el("span", "n", p.num), document.createTextNode(p.tab || p.nome)); tabs.appendChild(t);
   const k = el("button", "pick"); k.type = "button"; k.dataset.go = p.id;
   k.style.setProperty("--a", p.pc); k.style.setProperty("--b", "color-mix(in srgb, " + p.pc + " 40%, #000)");
   if (p.id === "robinho") { k.style.color = "#111"; }
@@ -755,7 +971,8 @@ PLAYERS.forEach(p => {
   if (p.id === "mbappe") head.style.background = "linear-gradient(135deg, #1b3a9e 0%, " + p.pc + " 60%, #050d2b 100%)";
   const hw = el("div", "wrap"); const left = el("div");
   left.append(el("span", "tag", p.pais), el("h2", null, p.nome), el("span", "power", "Superpoder: " + p.poder), el("p", "about", p.about));
-  const th = el("div", "thumbs"); p.thumbs.forEach(id => { const i = el("img"); i.src = thumb(id); i.alt = ""; i.loading = "lazy"; th.appendChild(i); });
+  const th = el("div", p.verso ? "verse-head" : "thumbs"); p.thumbs.forEach(id => { const i = el("img"); i.src = thumb(id); i.alt = ""; i.loading = "lazy"; th.appendChild(i); });
+  if (p.verso) th.append(document.createTextNode("«" + p.verso.txt + "»"), el("small", null, p.verso.ref));
   hw.append(left, th); head.append(el("span", "bignum", p.num), hw); sec.appendChild(head);
 
   const w = el("div", "wrap");
@@ -777,19 +994,28 @@ PLAYERS.forEach(p => {
     const mbd = el("div", "mbody");
     mbd.appendChild(el("p", "why", m.porque));
     const sc = el("p", "secret"); sc.append(el("b", null, "O segredo:"), document.createTextNode(m.segredo)); mbd.appendChild(sc);
-    mbd.appendChild(el("p", "sub", "👀 Vê o craque"));
-    const v1 = el("div", "vids"); m.ver.forEach(v => v1.appendChild(videoCard(v))); mbd.appendChild(v1);
+    if (m.biblia) {
+      mbd.appendChild(el("p", "sub", "📖 O que a Bíblia diz"));
+      const vs = el("div", "verses"); m.biblia.forEach(b => { const d = el("div", "verse"); d.append(el("b", null, b.ref), document.createTextNode("«" + b.txt + "»")); vs.appendChild(d); }); mbd.appendChild(vs);
+    }
+    if (m.oracao) mbd.appendChild(el("p", "pray", m.oracao));
+    if (m.ver.length) {
+      mbd.appendChild(el("p", "sub", "👀 Vê o craque"));
+      const v1 = el("div", "vids"); m.ver.forEach(v => v1.appendChild(videoCard(v))); mbd.appendChild(v1);
+    }
     mbd.appendChild(el("p", "sub", "🏋️ Agora é a tua vez"));
     const hd = el("div", "home-drill");
     const st = el("div", "steps"); st.appendChild(el("h4", null, "Como fazer"));
     const ol = el("ol"); m.treino.passos.forEach(x => ol.appendChild(el("li", null, x))); st.appendChild(ol);
     const tr = el("div", "train"); tr.append(el("h4", null, "Missão de treino"), el("p", null, m.treino.texto), el("span", "meta", "🎯 " + m.treino.meta));
     const db = el("button", "donebtn", "✅ Fiz o treino! +1 ⭐"); db.type = "button";
-    db.onclick = () => { prog[key] = (prog[key] || 0) + 1; store.set(prog); refresh(); confetti(); toast(["Boa, craque!", "Isso é que é coragem!", "Mais uma! Estás a ficar perigoso!", "O " + p.nome + " ia gostar de ver isso!"][Math.floor(Math.random() * 4)] + " ⭐"); };
+    db.onclick = () => { prog[key] = (prog[key] || 0) + 1; store.set(prog); refresh(); confetti(); const tl = p.toasts || ["Boa, craque!", "Isso é que é coragem!", "Mais uma! Estás a ficar perigoso!", "O " + p.nome + " ia gostar de ver isso!"]; toast(tl[Math.floor(Math.random() * tl.length)] + " ⭐"); };
     tr.appendChild(db);
     hd.append(st, tr); mbd.appendChild(hd);
-    mbd.appendChild(el("p", "sub", "🎬 Vídeos de treino"));
-    const v2 = el("div", "vids"); m.treino.videos.forEach(v => v2.appendChild(videoCard(v, true))); mbd.appendChild(v2);
+    if (m.treino.videos.length) {
+      mbd.appendChild(el("p", "sub", "🎬 Vídeos de treino"));
+      const v2 = el("div", "vids"); m.treino.videos.forEach(v => v2.appendChild(videoCard(v, true))); mbd.appendChild(v2);
+    }
     if (m.ig) { const lk = el("div", "links"); m.ig.forEach(([t, u]) => { const a2 = el("a", null, t); a2.href = u; a2.target = "_blank"; a2.rel = "noopener"; lk.appendChild(a2); }); mbd.appendChild(lk); }
     ms.append(mh, mbd); w.appendChild(ms);
   });
@@ -797,8 +1023,9 @@ PLAYERS.forEach(p => {
   const ch = el("div", "challenge");
   ch.append(el("h3", null, "🏆 Desafio para o próximo jogo"));
   const ul = el("ul");
-  ["Tenta pelo menos 5 dribles à " + p.nome + ", mesmo que percas a bola.", "Usa o «" + p.poder.toLowerCase() + "» pelo menos uma vez.", "Depois do jogo, conta ao pai quantas vezes tentaste e quantas passaste.", "Lembra-te: quem tenta é que fica melhor."].forEach(x => ul.appendChild(el("li", null, x)));
+  (p.desafio || ["Tenta pelo menos 5 dribles à " + p.nome + ", mesmo que percas a bola.", "Usa o «" + p.poder.toLowerCase() + "» pelo menos uma vez.", "Depois do jogo, conta ao pai quantas vezes tentaste e quantas passaste.", "Lembra-te: quem tenta é que fica melhor."]).forEach(x => ul.appendChild(el("li", null, x)));
   ch.appendChild(ul); w.appendChild(ch);
+  (p.extra || []).forEach(x => { const d = el("div", "dadcard"); d.appendChild(el("h3", null, x.t)); const u = el("ul"); x.li.forEach(t => u.appendChild(el("li", null, t))); d.appendChild(u); w.appendChild(d); });
 
   const bd = el("div", "badges"); bd.appendChild(el("h3", null, "As tuas medalhas"));
   const bl = el("div", "blist");
